@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <meta name="theme-color" content="#007aff">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <meta name="apple-mobile-web-app-title"
+          content="Erfassung">
+
+    <link rel="manifest"
+          href="manifest.json">
+
+    <link rel="apple-touch-icon"
+          href="icons/icon-192.png">
+
+    <title>Erfassung</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 20px;
+
+            padding-bottom: 50px;
+
+            background: #f2f2f7;
+
+            color: #1c1c1e;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 700px;
+
+            margin: auto;
+        }
+
+        h1 {
+
+            text-align: center;
+
+            font-size: 30px;
+
+            margin: 10px 0 25px;
+        }
+
+        h2 {
+
+            margin-top: 0;
+
+            font-size: 22px;
+        }
+
+        .box {
+
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 2px 8px
+                rgba(0,0,0,0.08);
+        }
+
+        label {
+
+            display: block;
+
+            font-weight: 600;
+
+            margin-top: 14px;
+
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            font-size: 17px;
+
+            border-radius: 11px;
+
+            border: 1px solid #c7c7cc;
+
+            background: white;
+
+            color: #1c1c1e;
+
+            -webkit-appearance: none;
+        }
+
+        input:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #007aff;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(0,122,255,0.15);
+        }
+
+        textarea {
+
+            min-height: 150px;
+
+            resize: vertical;
+
+            line-height: 1.45;
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 12px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        button:active {
+
+            opacity: 0.7;
+        }
+
+        .blue {
+
+            background: #007aff;
+
+            color: white;
+        }
+
+        .green {
+
+            background: #34c759;
+
+            color: white;
+        }
+
+        .red {
+
+            background: #ff3b30;
+
+            color: white;
+        }
+
+        .gray {
+
+            background: #8e8e93;
+
+            color: white;
+        }
+
+        .photo-button {
+
+            background: #5856d6;
+
+            color: white;
+        }
+
+        .entry {
+
+            border-top:
+                1px solid #e5e5ea;
+
+            padding-top: 18px;
+
+            margin-top: 18px;
+        }
+
+        .entry:first-child {
+
+            border-top: none;
+
+            padding-top: 0;
+
+            margin-top: 0;
+        }
+
+        .entry-title {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+        .timestamp {
+
+            color: #636366;
+
+            font-size: 15px;
+
+            margin-bottom: 8px;
+        }
+
+        .count {
+
+            color: #636366;
+
+            font-size: 15px;
+
+            margin-bottom: 15px;
+        }
+
+        .status {
+
+            text-align: center;
+
+            font-size: 14px;
+
+            color: #636366;
+
+            margin-top: 12px;
+        }
+
+        .empty {
+
+            text-align: center;
+
+            color: #8e8e93;
+
+            padding: 15px;
+        }
+
+        .photo-container {
+
+            margin-top: 14px;
+
+            text-align: center;
+        }
+
+        .photo-preview {
+
+            width: 100%;
+
+            max-height: 350px;
+
+            object-fit: contain;
+
+            border-radius: 12px;
+
+            background: #f2f2f7;
+
+            display: block;
+
+            margin-top: 12px;
+        }
+
+        .photo-info {
+
+            color: #636366;
+
+            font-size: 14px;
+
+            margin-top: 8px;
+        }
+
+        .delete-photo {
+
+            background: #8e8e93;
+
+            color: white;
+
+            font-size: 15px;
+
+            padding: 11px;
+
+            margin-top: 8px;
+        }
+
+        #photoInput {
+
+            display: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div id="app">
+
+    <div class="container">
+
+        <h1>
+            Erfassung
+        </h1>
+
+
+        <!-- PERSON -->
+
+        <div class="box">
+
+            <h2>
+                Person
+            </h2>
+
+            <label for="name">
+                Name
+            </label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="Name"
+                autocomplete="family-name"
+            >
+
+            <label for="firstName">
+                Vorname
+            </label>
+
+            <input
+                id="firstName"
+                type="text"
+                placeholder="Vorname"
+                autocomplete="given-name"
+            >
+
+            <label for="birthDate">
+                Geburtsdatum
+            </label>
+
+            <input
+                id="birthDate"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9.]*"
+                maxlength="10"
+                placeholder="TT.MM.JJJJ"
+                autocomplete="bday"
+            >
+
+        </div>
+
+
+        <!-- EINTRÄGE -->
+
+        <div class="box">
+
+            <h2>
+                Einträge
+            </h2>
+
+            <div
+                id="entryCount"
+                class="count"
+            >
+                Keine Einträge
+            </div>
+
+            <div id="entries">
+
+                <div class="empty">
+                    Noch keine Einträge vorhanden.
+                </div>
+
+            </div>
+
+            <button
+                class="blue"
+                onclick="newEntry()"
+            >
+                + Neuer Eintrag
+            </button>
+
+        </div>
+
+
+        <!-- AKTIONEN -->
+
+        <div class="box">
+
+            <button
+                class="green"
+                onclick="sendEmail()"
+            >
+                ✉️ E-Mail versenden
+            </button>
+
+            <button
+                class="red"
+                onclick="deleteEverything()"
+            >
+                🗑️ Alle Daten löschen
+            </button>
+
+            <div
+                id="status"
+                class="status"
+            >
+                💾 Lokal gespeichert
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- VERSTECKTES KAMERA-INPUT -->
+
+<input
+    id="photoInput"
+    type="file"
+    accept="image/*"
+    capture="environment"
+>
+
+
+<script>
+
+/* =====================================================
+   KONFIGURATION
+===================================================== */
+
+const STORAGE_KEY =
+    "ERFASSUNG_APP_V5";
+
+const MAX_PHOTO_SIZE =
+    1600;
+
+const PHOTO_QUALITY =
+    0.75;
+
+
+/* =====================================================
+   GLOBALE DATEN
+===================================================== */
+
+let appData = null;
+
+let saveTimer = null;
+
+let currentPhotoEntryIndex = null;
+
+
+/* =====================================================
+   STANDARD-DATEN
+===================================================== */
+
+function createEmptyData() {
+
+    return {
+
+        name: "",
+
+        firstName: "",
+
+        birthDate: "",
+
+        entries: []
+
+    };
+
+}
+
+
+/* =====================================================
+   DATEN LADEN
+===================================================== */
+
+function loadData() {
+
+    /*
+       Zuerst versuchen wir die neue Version V5
+       zu laden.
+    */
+
+    let raw =
+        localStorage.getItem(
+            STORAGE_KEY
+        );
+
+
+    /*
+       Falls noch keine V5-Daten vorhanden sind,
+       versuchen wir die alten V4-Daten zu laden.
+
+       Dadurch gehen bereits vorhandene Daten
+       nicht verloren.
+    */
+
+    if (!raw) {
+
+        const oldRaw =
+            localStorage.getItem(
+                "ERFASSUNG_APP_V4"
+            );
+
+
+        if (oldRaw) {
+
+            raw = oldRaw;
+
+        }
+
+    }
+
+
+    if (!raw) {
+
+        appData =
+            createEmptyData();
+
+        saveImmediately();
+
+        return;
+
+    }
+
+
+    try {
+
+        appData =
+            JSON.parse(raw);
+
+
+        if (!appData.name) {
+
+            appData.name = "";
+
+        }
+
+
+        if (!appData.firstName) {
+
+            appData.firstName = "";
+
+        }
+
+
+        if (!appData.birthDate) {
+
+            appData.birthDate = "";
+
+        }
+
+
+        if (!Array.isArray(
+            appData.entries
+        )) {
+
+            appData.entries = [];
+
+        }
+
+
+        /*
+           Alte Einträge bekommen automatisch
+           ein leeres Foto-Feld.
+        */
+
+        appData.entries.forEach(
+            function(entry) {
+
+                if (
+                    typeof entry.photo ===
+                    "undefined"
+                ) {
+
+                    entry.photo = "";
+
+                }
+
+            }
+        );
+
+
+        /*
+           Daten anschließend auch unter V5
+           speichern.
+        */
+
+        saveImmediately();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Fehler beim Laden:",
+            error
+        );
+
+
+        appData =
+            createEmptyData();
+
+        saveImmediately();
+
+    }
+
+}
+
+
+/* =====================================================
+   SOFORT SPEICHERN
+===================================================== */
+
+function saveImmediately() {
+
+    if (!appData) {
+
+        return;
+
+    }
+
+
+    try {
+
+        localStorage.setItem(
+
+            STORAGE_KEY,
+
+            JSON.stringify(
+                appData
+            )
+
+        );
+
+
+        updateStatus(
+            "✓ Lokal gespeichert"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Fehler beim Speichern:",
+            error
+        );
+
+
+        updateStatus(
+            "⚠️ Speicher voll – Foto eventuell zu groß"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   VERZÖGERT SPEICHERN
+===================================================== */
+
+function save() {
+
+    clearTimeout(
+        saveTimer
+    );
+
+
+    saveTimer =
+        setTimeout(
+            function() {
+
+                saveImmediately();
+
+            },
+            300
+        );
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function updateStatus(
+    text
+) {
+
+    const status =
+        document.getElementById(
+            "status"
+        );
+
+
+    if (status) {
+
+        status.textContent =
+            text;
+
+    }
+
+}
+
+
+/* =====================================================
+   PERSONENDATEN
+===================================================== */
+
+document
+    .getElementById("name")
+    .addEventListener(
+        "input",
+        function() {
+
+            appData.name =
+                this.value;
+
+            save();
+
+        }
+    );
+
+
+document
+    .getElementById("firstName")
+    .addEventListener(
+        "input",
+        function() {
+
+            appData.firstName =
+                this.value;
+
+            save();
+
+        }
+    );
+
+
+document
+    .getElementById("birthDate")
+    .addEventListener(
+        "input",
+        function() {
+
+            let value =
+                this.value.replace(
+                    /\D/g,
+                    ""
+                );
+
+
+            if (value.length > 8) {
+
+                value =
+                    value.substring(
+                        0,
+                        8
+                    );
+
+            }
+
+
+            if (value.length >= 5) {
+
+                value =
+                    value.substring(0, 2) +
+                    "." +
+                    value.substring(2, 4) +
+                    "." +
+                    value.substring(4, 8);
+
+            }
+
+            else if (value.length >= 3) {
+
+                value =
+                    value.substring(0, 2) +
+                    "." +
+                    value.substring(2);
+
+            }
+
+
+            this.value =
+                value;
+
+
+            appData.birthDate =
+                value;
+
+
+            save();
+
+        }
+    );
+
+
+/* =====================================================
+   NEUER EINTRAG
+===================================================== */
+
+function newEntry() {
+
+    if (!appData) {
+
+        return;
+
+    }
+
+
+    const now =
+        new Date();
+
+
+    const timestamp =
+        now.toLocaleString(
+            "de-CH",
+            {
+                dateStyle: "short",
+                timeStyle: "medium"
+            }
+        );
+
+
+    appData.entries.push({
+
+        timestamp:
+            timestamp,
+
+        text: "",
+
+        photo: ""
+
+    });
+
+
+    saveImmediately();
+
+    render();
+
+
+    setTimeout(
+        function() {
+
+            const fields =
+                document.querySelectorAll(
+                    ".entry textarea"
+                );
+
+
+            if (
+                fields.length > 0
+            ) {
+
+                const last =
+                    fields[
+                        fields.length - 1
+                    ];
+
+
+                last.focus();
+
+
+                last.scrollIntoView({
+
+                    behavior:
+                        "smooth",
+
+                    block:
+                        "center"
+
+                });
+
+            }
+
+        },
+        100
+    );
+
+}
+
+
+/* =====================================================
+   FOTO AUFNEHMEN
+===================================================== */
+
+function takePhoto(index) {
+
+    currentPhotoEntryIndex =
+        index;
+
+
+    const input =
+        document.getElementById(
+            "photoInput"
+        );
+
+
+    /*
+       Zurücksetzen, damit auch direkt
+       danach erneut fotografiert werden kann.
+    */
+
+    input.value = "";
+
+
+    input.click();
+
+}
+
+
+/* =====================================================
+   FOTO AUS INPUT VERARBEITEN
+===================================================== */
+
+document
+    .getElementById("photoInput")
+    .addEventListener(
+        "change",
+        function(event) {
+
+            const file =
+                event.target.files[0];
+
+
+            if (!file) {
+
+                return;
+
+            }
+
+
+            if (
+                currentPhotoEntryIndex ===
+                null
+            ) {
+
+                return;
+
+            }
+
+
+            if (
+                !file.type.startsWith(
+                    "image/"
+                )
+            ) {
+
+                alert(
+                    "Bitte eine Bilddatei auswählen."
+                );
+
+                return;
+
+            }
+
+
+            updateStatus(
+                "📷 Foto wird verarbeitet..."
+            );
+
+
+            compressImage(file)
+                .then(
+                    function(imageData) {
+
+                        appData
+                            .entries[
+                                currentPhotoEntryIndex
+                            ]
+                            .photo =
+                            imageData;
+
+
+                        currentPhotoEntryIndex =
+                            null;
+
+
+                        saveImmediately();
+
+                        render();
+
+
+                        updateStatus(
+                            "✓ Foto gespeichert"
+                        );
+
+                    }
+                )
+                .catch(
+                    function(error) {
+
+                        console.error(
+                            "Foto-Fehler:",
+                            error
+                        );
+
+
+                        currentPhotoEntryIndex =
+                            null;
+
+
+                        updateStatus(
+                            "⚠️ Foto konnte nicht gespeichert werden"
+                        );
+
+                    }
+                );
+
+        }
+    );
+
+
+/* =====================================================
+   FOTO VERKLEINERN
+===================================================== */
+
+function compressImage(file) {
+
+    return new Promise(
+        function(resolve, reject) {
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(event) {
+
+                    const img =
+                        new Image();
+
+
+                    img.onload =
+                        function() {
+
+                            let width =
+                                img.naturalWidth;
+
+
+                            let height =
+                                img.naturalHeight;
+
+
+                            /*
+                               Maximale Bildgröße
+                               bestimmen.
+                            */
+
+                            if (
+                                width >
+                                MAX_PHOTO_SIZE ||
+                                height >
+                                MAX_PHOTO_SIZE
+                            ) {
+
+                                const scale =
+                                    Math.min(
+
+                                        MAX_PHOTO_SIZE /
+                                        width,
+
+                                        MAX_PHOTO_SIZE /
+                                        height
+
+                                    );
+
+
+                                width =
+                                    Math.round(
+                                        width *
+                                        scale
+                                    );
+
+
+                                height =
+                                    Math.round(
+                                        height *
+                                        scale
+                                    );
+
+                            }
+
+
+                            const canvas =
+                                document.createElement(
+                                    "canvas"
+                                );
+
+
+                            canvas.width =
+                                width;
+
+
+                            canvas.height =
+                                height;
+
+
+                            const context =
+                                canvas.getContext(
+                                    "2d"
+                                );
+
+
+                            context.drawImage(
+
+                                img,
+
+                                0,
+                                0,
+
+                                width,
+                                height
+
+                            );
+
+
+                            /*
+                               JPEG mit reduzierter
+                               Qualität erzeugen.
+                            */
+
+                            const result =
+                                canvas.toDataURL(
+
+                                    "image/jpeg",
+
+                                    PHOTO_QUALITY
+
+                                );
+
+
+                            resolve(
+                                result
+                            );
+
+                        };
+
+
+                    img.onerror =
+                        function() {
+
+                            reject(
+                                new Error(
+                                    "Bild konnte nicht geladen werden."
+                                )
+                            );
+
+                        };
+
+
+                    img.src =
+                        event.target.result;
+
+                };
+
+
+            reader.onerror =
+                function() {
+
+                    reject(
+                        new Error(
+                            "Datei konnte nicht gelesen werden."
+                        )
+                    );
+
+                };
+
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FOTO LÖSCHEN
+===================================================== */
+
+function deletePhoto(index) {
+
+    const answer =
+        confirm(
+            "Möchtest du das Foto dieses Eintrags löschen?"
+        );
+
+
+    if (!answer) {
+
+        return;
+
+    }
+
+
+    appData
+        .entries[index]
+        .photo = "";
+
+
+    saveImmediately();
+
+    render();
+
+}
+
+
+/* =====================================================
+   ANZEIGE
+===================================================== */
+
+function render() {
+
+    if (!appData) {
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "name"
+    ).value =
+        appData.name || "";
+
+
+    document.getElementById(
+        "firstName"
+    ).value =
+        appData.firstName || "";
+
+
+    document.getElementById(
+        "birthDate"
+    ).value =
+        appData.birthDate || "";
+
+
+    const container =
+        document.getElementById(
+            "entries"
+        );
+
+
+    const count =
+        document.getElementById(
+            "entryCount"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    if (
+        appData.entries.length === 0
+    ) {
+
+        count.textContent =
+            "Keine Einträge";
+
+
+        container.innerHTML =
+            '<div class="empty">' +
+            'Noch keine Einträge vorhanden.' +
+            '</div>';
+
+        return;
+
+    }
+
+
+    count.textContent =
+        appData.entries.length +
+        (
+            appData.entries.length === 1
+                ? " Eintrag"
+                : " Einträge"
+        );
+
+
+    appData.entries.forEach(
+        function(entry, index) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "entry";
+
+
+            const title =
+                document.createElement(
+                    "div"
+                );
+
+
+            title.className =
+                "entry-title";
+
+
+            title.textContent =
+                "Eintrag " +
+                (index + 1);
+
+
+            const time =
+                document.createElement(
+                    "div"
+                );
+
+
+            time.className =
+                "timestamp";
+
+
+            time.textContent =
+                "Zeitstempel: " +
+                entry.timestamp;
+
+
+            const textarea =
+                document.createElement(
+                    "textarea"
+                );
+
+
+            textarea.placeholder =
+                "Text eingeben...";
+
+
+            textarea.value =
+                entry.text || "";
+
+
+            textarea.addEventListener(
+                "input",
+                function() {
+
+                    appData
+                        .entries[index]
+                        .text =
+                        this.value;
+
+
+                    save();
+
+                }
+            );
+
+
+            /*
+               FOTO-BEREICH
+            */
+
+            const photoContainer =
+                document.createElement(
+                    "div"
+                );
+
+
+            photoContainer.className =
+                "photo-container";
+
+
+            const photoButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            photoButton.type =
+                "button";
+
+
+            photoButton.className =
+                "photo-button";
+
+
+            photoButton.textContent =
+                entry.photo
+                    ? "📷 Foto ersetzen"
+                    : "📷 Foto aufnehmen";
+
+
+            photoButton.addEventListener(
+                "click",
+                function() {
+
+                    takePhoto(index);
+
+                }
+            );
+
+
+            photoContainer.appendChild(
+                photoButton
+            );
+
+
+            /*
+               Foto-Vorschau
+            */
+
+            if (entry.photo) {
+
+                const image =
+                    document.createElement(
+                        "img"
+                    );
+
+
+                image.className =
+                    "photo-preview";
+
+
+                image.src =
+                    entry.photo;
+
+
+                image.alt =
+                    "Foto zu Eintrag " +
+                    (index + 1);
+
+
+                photoContainer.appendChild(
+                    image
+                );
+
+
+                const info =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                info.className =
+                    "photo-info";
+
+
+                info.textContent =
+                    "📎 Foto wird beim E-Mail-Versand angehängt";
+
+
+                photoContainer.appendChild(
+                    info
+                );
+
+
+                const deleteButton =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                deleteButton.type =
+                    "button";
+
+
+                deleteButton.className =
+                    "delete-photo";
+
+
+                deleteButton.textContent =
+                    "🗑️ Foto löschen";
+
+
+                deleteButton.addEventListener(
+                    "click",
+                    function() {
+
+                        deletePhoto(index);
+
+                    }
+                );
+
+
+                photoContainer.appendChild(
+                    deleteButton
+                );
+
+            }
+
+
+            div.appendChild(
+                title
+            );
+
+
+            div.appendChild(
+                time
+            );
+
+
+            div.appendChild(
+                textarea
+            );
+
+
+            div.appendChild(
+                photoContainer
+            );
+
+
+            container.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   DATA URL → FILE
+===================================================== */
+
+function dataURLtoFile(
+    dataURL,
+    filename
+) {
+
+    const parts =
+        dataURL.split(",");
+
+
+    const mime =
+        parts[0]
+            .match(
+                /:(.*?);/
+            )[1];
+
+
+    const binary =
+        atob(
+            parts[1]
+        );
+
+
+    const length =
+        binary.length;
+
+
+    const array =
+        new Uint8Array(
+            length
+        );
+
+
+    for (
+        let i = 0;
+        i < length;
+        i++
+    ) {
+
+        array[i] =
+            binary.charCodeAt(i);
+
+    }
+
+
+    return new File(
+
+        [array],
+
+        filename,
+
+        {
+            type: mime
+        }
+
+    );
+
+}
+
+
+/* =====================================================
+   E-MAIL VERSENDEN
+===================================================== */
+
+async function sendEmail() {
+
+    if (!appData) {
+
+        return;
+
+    }
+
+
+    let body = "";
+
+
+    body +=
+        "PERSONENDATEN\n";
+
+    body +=
+        "====================\n\n";
+
+
+    body +=
+        "Name: " +
+        (appData.name || "") +
+        "\n";
+
+
+    body +=
+        "Vorname: " +
+        (appData.firstName || "") +
+        "\n";
+
+
+    body +=
+        "Geburtsdatum: " +
+        (appData.birthDate || "") +
+        "\n\n";
+
+
+    body +=
+        "EINTRÄGE\n";
+
+    body +=
+        "====================\n\n";
+
+
+    const photoFiles = [];
+
+
+    appData.entries.forEach(
+        function(entry, index) {
+
+            body +=
+                "Eintrag " +
+                (index + 1) +
+                "\n";
+
+
+            body +=
+                "Zeitstempel: " +
+                entry.timestamp +
+                "\n\n";
+
+
+            body +=
+                (entry.text || "") +
+                "\n\n";
+
+
+            /*
+               Wenn ein Foto vorhanden ist,
+               wird es als Anhang vorbereitet.
+            */
+
+            if (entry.photo) {
+
+                body +=
+                    "Foto: siehe Anhang\n\n";
+
+
+                try {
+
+                    const file =
+                        dataURLtoFile(
+
+                            entry.photo,
+
+                            "Eintrag_" +
+                            (index + 1) +
+                            ".jpg"
+
+                        );
+
+
+                    photoFiles.push(
+                        file
+                    );
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Foto konnte nicht vorbereitet werden:",
+                        error
+                    );
+
+                }
+
+            }
+
+
+            body +=
+                "--------------------\n\n";
+
+        }
+    );
+
+
+    const subject =
+        "Erfassung " +
+        (appData.firstName || "") +
+        " " +
+        (appData.name || "");
+
+
+    /*
+       FOTOS VORHANDEN
+
+       navigator.share() ermöglicht auf iPhone/iPad
+       das Teilen der Fotos an Mail.
+
+       In Mail erscheinen die Fotos als Anhänge.
+    */
+
+    if (
+        photoFiles.length > 0 &&
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({
+            files: photoFiles
+        })
+    ) {
+
+        try {
+
+            updateStatus(
+                "📤 E-Mail wird vorbereitet..."
+            );
+
+
+            await navigator.share({
+
+                title:
+                    subject,
+
+                text:
+                    body,
+
+                files:
+                    photoFiles
+
+            });
+
+
+            updateStatus(
+                "✓ Teilen abgeschlossen"
+            );
+
+
+            return;
+
+        }
+
+        catch (error) {
+
+            /*
+               Benutzer hat das Teilen-Fenster
+               geschlossen.
+            */
+
+            if (
+                error &&
+                error.name ===
+                "AbortError"
+            ) {
+
+                updateStatus(
+                    "Teilen abgebrochen"
+                );
+
+
+                return;
+
+            }
+
+
+            console.error(
+                "Share-Fehler:",
+                error
+            );
+
+        }
+
+    }
+
+
+    /*
+       FALLBACK OHNE DIREKTES FOTO-TEILEN
+    */
+
+    if (
+        photoFiles.length > 0
+    ) {
+
+        alert(
+
+            "Das Gerät unterstützt das direkte " +
+            "Anhängen der Fotos an die E-Mail " +
+            "nicht.\n\n" +
+
+            "Die Text-E-Mail wird geöffnet. " +
+            "Bitte füge die Fotos anschließend " +
+            "manuell hinzu."
+
+        );
+
+    }
+
+
+    const mailto =
+        "mailto:?subject=" +
+        encodeURIComponent(
+            subject
+        ) +
+        "&body=" +
+        encodeURIComponent(
+            body
+        );
+
+
+    window.location.href =
+        mailto;
+
+}
+
+
+/* =====================================================
+   ALLES LÖSCHEN
+===================================================== */
+
+function deleteEverything() {
+
+    const answer =
+        confirm(
+
+            "ACHTUNG!\n\n" +
+
+            "Alle gespeicherten Daten " +
+            "werden endgültig gelöscht.\n\n" +
+
+            "Diese Aktion kann nicht " +
+            "rückgängig gemacht werden.\n\n" +
+
+            "Möchtest du wirklich fortfahren?"
+
+        );
+
+
+    if (!answer) {
+
+        return;
+
+    }
+
+
+    clearTimeout(
+        saveTimer
+    );
+
+
+    localStorage.removeItem(
+        STORAGE_KEY
+    );
+
+
+    /*
+       Auch die alten V4-Daten löschen,
+       falls sie noch vorhanden sind.
+    */
+
+    localStorage.removeItem(
+        "ERFASSUNG_APP_V4"
+    );
+
+
+    appData = null;
+
+
+    location.reload();
+
+}
+
+
+/* =====================================================
+   SERVICE WORKER
+===================================================== */
+
+if (
+    "serviceWorker" in navigator
+) {
+
+    window.addEventListener(
+        "load",
+        function() {
+
+            navigator.serviceWorker
+                .register(
+                    "sw.js"
+                )
+                .then(
+                    function(registration) {
+
+                        console.log(
+                            "Service Worker registriert:",
+                            registration.scope
+                        );
+
+                    }
+                )
+                .catch(
+                    function(error) {
+
+                        console.error(
+                            "Service Worker Fehler:",
+                            error
+                        );
+
+                    }
+                );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadData();
+
+render();
+
+</script>
+
+</body>
+
+</html>
