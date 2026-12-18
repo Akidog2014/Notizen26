@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon"
           href="icons/icon-192.png">
 
-    <title>Erfassung</title>
+    <title>Erfassung 1.1</title>
 
     <style>
 
@@ -339,6 +339,35 @@
             Erfassung
         </h1>
 
+        <!-- EREIGNIS -->
+
+<div class="box">
+
+    <h2>
+        Ereignis
+    </h2>
+
+    <label for="event">
+        Ereignis
+    </label>
+
+    <input
+        id="event"
+        type="text"
+        placeholder="Ereignis eingeben"
+    >
+
+    <label for="location">
+        Örtlichkeit
+    </label>
+
+    <input
+        id="location"
+        type="text"
+        placeholder="Örtlichkeit eingeben"
+    >
+
+</div>
 
         <!-- PERSON -->
 
@@ -492,10 +521,13 @@ let currentPhotoEntryIndex = null;
 /* =====================================================
    STANDARD-DATEN
 ===================================================== */
-
 function createEmptyData() {
 
     return {
+
+        event: "",
+
+        location: "",
 
         name: "",
 
@@ -569,7 +601,18 @@ function loadData() {
         appData =
             JSON.parse(raw);
 
+if (!appData.event) {
 
+    appData.event = "";
+
+}
+
+if (!appData.location) {
+
+    appData.location = "";
+
+}
+        
         if (!appData.name) {
 
             appData.name = "";
@@ -744,6 +787,38 @@ function updateStatus(
 
 }
 
+/* =====================================================
+   EREIGNISDATEN
+===================================================== */
+
+document
+    .getElementById("event")
+    .addEventListener(
+        "input",
+        function() {
+
+            appData.event =
+                this.value;
+
+            save();
+
+        }
+    );
+
+
+document
+    .getElementById("location")
+    .addEventListener(
+        "input",
+        function() {
+
+            appData.location =
+                this.value;
+
+            save();
+
+        }
+    );
 
 /* =====================================================
    PERSONENDATEN
@@ -1261,6 +1336,16 @@ function render() {
 
     }
 
+    document.getElementById(
+        "event"
+    ).value =
+        appData.event || "";
+
+
+    document.getElementById(
+        "location"
+    ).value =
+        appData.location || "";
 
     document.getElementById(
         "name"
@@ -1638,11 +1723,30 @@ async function sendEmail() {
     let body = "";
 
 
-    body +=
-        "PERSONENDATEN\n";
+body +=
+    "EREIGNISDATEN\n";
 
-    body +=
-        "====================\n\n";
+body +=
+    "====================\n\n";
+
+
+body +=
+    "Ereignis: " +
+    (appData.event || "") +
+    "\n";
+
+
+body +=
+    "Örtlichkeit: " +
+    (appData.location || "") +
+    "\n\n";
+
+
+body +=
+    "PERSONENDATEN\n";
+
+body +=
+    "====================\n\n";
 
 
     body +=
